@@ -1,4 +1,4 @@
-FROM alpine:3
+FROM alpine:3.22.7
 
 COPY entrypoint.sh /opt/entrypoint.sh
 
@@ -7,6 +7,7 @@ RUN set -ex &&\
     apk update && apk add --update stunnel &&\
     apk update && apk add --update openssl &&\
     apk update && apk add --update bash &&\
+    apk add --upgrade busybox zlib &&\
     chmod +x /opt/entrypoint.sh &&\
     rm -rf /tmp/* \
            /var/cache/apk/*
